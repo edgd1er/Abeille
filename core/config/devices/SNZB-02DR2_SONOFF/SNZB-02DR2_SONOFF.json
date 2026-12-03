@@ -55,6 +55,7 @@
                 "params": "ep=01&clustId=FC11&attrId=2009",
                 "logicalId": "FC11-01-2009",
                 "calculValueOffset": "#value#/100",
+                "nextLine": "after",
                 "isVisible": 1
             },
             "Bind 01-0402-ToZigate": {
@@ -66,6 +67,21 @@
                 "use": "inf_zbAttr-0405-MeasuredValue",
                 "params": "ep=01",
                 "isVisible": "1"
+            },
+            "Humidity-Max": {
+                "use": "inf_generic-NumericBadge",
+                "params": "ep=01&clustId=FC11&attrId=200B",
+                "logicalId": "FC11-01-200B",
+                "calculValueOffset": "#value#/100",
+                "isVisible": 1
+            },
+            "Humidity-Min": {
+                "use": "inf_generic-NumericBadge",
+                "params": "ep=01&clustId=FC11&attrId=200C",
+                "logicalId": "FC11-01-200C",
+                "calculValueOffset": "#value#/100",
+                "nextLine": "after",
+                "isVisible": 1
             },
             "Get Humidity": {
                 "use": "act_zbReadAttribute",
