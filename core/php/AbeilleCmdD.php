@@ -180,11 +180,12 @@
 
         $gtwType = isset($config['ab::gtwType'.$zgId]) ? $config['ab::gtwType'.$zgId] : 'zigate';
         if ($gtwType != 'zigate') {
-            cmdLog('error', "  Gateway $zgId is NOT a Zigate");
+            cmdLog('error', "  Gateway $zgId is NOT a Zigate (gtwType=$gtwType)");
             return;
         }
 
         /* Force Zigate soft reset */
+        cmdLog('debug', "  Pushing soft reset cmd");
         AbeilleCmdQueue::pushZigateCmd($zgId, PRIO_HIGH, "0011", "", 0, "0000", null, false);
         // Following cmds delayed by 1sec to wait for chip reset
         sleep(1);
@@ -196,20 +197,12 @@
         // AbeilleCmdQueue::pushZigateCmd($zgId, PRIO_HIGH, "0020", "21758D1900481200", 0, "0000", null);
 
         global $config;
-cmdLog('debug', "  YOOOOOOO chan=".json_encode($config['ab::gtwChan'.$zgId]));
-        $chan = isset($config['ab::gtwChan'.$zgId]) ? $config['ab::gtwChan'.$zgId] : 0; // Default = auto (all channels)
-        if ($chan == 0)
-            $mask = 0x7fff800; // All channels = auto
-        else
-            $mask = 1 << $chan;
-        $mask = sprintf("%08X", $mask);
-        cmdLog('debug', "  Settings chan ".$chan." (mask=".$mask.") for zigate ".$zgId);
-        AbeilleCmdQueue::pushZigateCmd($zgId, PRIO_HIGH, "0021", $mask, 0, "0000", null, false);
 
         /* Set time server */
         $zgRef = mktime(0, 0, 0, 1, 1, 2000); // 2000-01-01 00:00:00
         $zgTime = time() - $zgRef;
         $data = sprintf("%08s", dechex($zgTime));
+        cmdLog('debug', "  Pushing cmd to set time server");
         AbeilleCmdQueue::pushZigateCmd($zgId, PRIO_HIGH, "0016", $data, 0, "0000", null, false);
 
         /* Set RAW mode unless hybrid requested (should not longer be required) */
@@ -220,16 +213,30 @@ cmdLog('debug', "  YOOOOOOO chan=".json_encode($config['ab::gtwChan'.$zgId]));
             $mode = "raw";
             $mode2 = "01";
         // }
-        cmdLog('debug', "  Configuring Zigate $zgId in '$mode' mode");
+        cmdLog('debug', "  Pushing cmd for '$mode' working mode");
         AbeilleCmdQueue::pushZigateCmd($zgId, PRIO_HIGH, "0002", $mode2, 0, "0000", null, false);
 
         /* Set CE certification */
+        cmdLog('debug', "  Pushing cmd for CE certification");
         AbeilleCmdQueue::pushZigateCmd($zgId, PRIO_HIGH, "0019", "01", 0, "0000", null, false);
 
         /* Set device type COORDINATOR */
+        cmdLog('debug', "  Pushing cmd for coordinator working mode");
         AbeilleCmdQueue::pushZigateCmd($zgId, PRIO_HIGH, "0023", "00", 0, "0000", null, false);
 
+        /* Zigbee channel */
+cmdLog('debug', "  YOOOOOOO chan=".json_encode($config['ab::gtwChan'.$zgId]));
+        $chan = isset($config['ab::gtwChan'.$zgId]) ? $config['ab::gtwChan'.$zgId] : 0; // Default = auto (all channels)
+        if ($chan == 0)
+            $mask = 0x7fff800; // All channels = auto
+        else
+            $mask = 1 << $chan;
+        $mask = sprintf("%08X", $mask);
+        cmdLog('debug', "  Pushing cmd to select chan $chan (mask=".$mask.")");
+        AbeilleCmdQueue::pushZigateCmd($zgId, PRIO_HIGH, "0021", $mask, 0, "0000", null, false);
+
         /* Start Network */
+        cmdLog('debug', "  Pushing cmd to start network");
         AbeilleCmdQueue::pushZigateCmd($zgId, PRIO_HIGH, "0024", "", 0, "0000", null, false);
 
         msgToCmd("TempoCmdAbeille".$zgId."/0000/zgGetVersion&tempo=".(time()+10), "");
