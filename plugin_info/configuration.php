@@ -984,6 +984,7 @@
             global: false,
             error: function (request, status, error) {
                 $.hideLoading()
+                // console.error(`Erreur AJAX (${status}) : ${error}`);
                 bootbox.alert("ERREUR 'checkSerialPort' !<br>Votre installation semble corrompue.");
             },
             success: function (json_res) {
@@ -1521,6 +1522,10 @@
         let chan = $("#idChanChoice-"+gtwId).val();
         console.log("zigbeeChannelChanged(gtwId=" + gtwId + ", chan=" + chan + ")");
 
+        // Work-around cases like "zigbeeChannelChanged(gtwId=2, chan=)"
+        if (chan == "")
+            chan = 0; // Default = auto
+
         if (chan == 0)
             mask = 0x7fff800; // All channels = auto
         else
@@ -1712,18 +1717,35 @@
                 var updateOnly = ""
             $.ajax({
                 type: 'POST',
-                url: 'plugins/Abeille/core/ajax/Abeille.ajax.php',
+                url: 'plugins/Abeille/core/ajax/AbeilleDbg.ajax.php',
                 data: {
-                    action: 'switchBranch',
-                    branch: branchName,
-                    updateOnly: updateOnly
+                    action: 'cpAbeilleDbgTmp'
                 },
                 dataType: 'json',
                 global: false,
                 error: function (request, status, error) {
-                    bootbox.alert("ERREUR 'switchBranch' !<br>Votre installation semble corrompue.");
+                    // console.error(`AJAX ERROR: (${status}), ${error}`);
+                    bootbox.alert("ERREUR 'cpAbeilleDbgTmp' !<br>Votre installation semble corrompue.");
                 },
                 success: function (json_res) {
+                    $.ajax({
+                        type: 'POST',
+                        url: 'plugins/Abeille/tmp/AbeilleDbgTmp.ajax.php',
+                        // url: 'plugins/Abeille/core/AbeilleDbg2.ajax.php',
+                        data: {
+                            action: 'switchBranch',
+                            branch: branchName,
+                            updateOnly: updateOnly
+                        },
+                        dataType: 'json',
+                        global: false,
+                        error: function (request, status, error) {
+                            // console.error(`AJAX ERROR: (${status}), ${error}`);
+                            bootbox.alert("ERREUR 'switchBranch' !<br>Votre installation semble corrompue.");
+                        },
+                        success: function (json_res) {
+                        }
+                    });
                 }
             });
 

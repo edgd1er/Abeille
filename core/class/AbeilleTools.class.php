@@ -1025,6 +1025,35 @@
             return true; // ok
         }
 
+        // stop=true (default) => Disable daemons auto-start and stop them
+        public static function pauseDaemons($stop = true, $dStatus = []) {
+            if ($stop) {
+                $dStatus['autoMode'] = config::byKey('deamonAutoMode', 'Abeille', 0);
+                if ($dStatus['autoMode'] == 1) {
+                    logMessage('debug', 'Disabling daemons auto-startup');
+                    config::save('deamonAutoMode', 0, 'Abeille');
+                }
+
+                $daemons = AbeilleTools::getRunningDaemons2();
+                /* 'daemons' reminder
+                $daemons = array(
+                    'runningNb' => sizeof($daemons), // Nb of running daemons
+                    'runBits' => $runBits, // 1 bit per running daemon
+                    'daemons' => $daemons, // Detail on each daemon
+                ); */
+                $dStatus['running'] = ($daemons['runningNb'] > 0) ? true: false;
+                Abeille::deamon_stop();
+            } else {
+                if ($dStatus['running']) // Daemons were running
+                    Abeille::deamon_start(); // Restarting daemons
+                if ($dStatus['autoMode'] == 1) {
+                    logMessage('debug', 'Reenabling daemons auto-startup');
+                    config::save('deamonAutoMode', 1, 'Abeille');
+                }
+            }
+            return $dStatus;
+        }
+
         /**
          * Returns cmd to start given daemon
          * @param $config
