@@ -53,7 +53,7 @@
 
     try {
         require_once __DIR__.'/../../../../core/php/core.inc.php';
-        include_once __DIR__.'/../class/AbeilleTools.class.php'; // deamonlogFilter()
+        // include_once __DIR__.'/../class/AbeilleTools.class.php'; // deamonlogFilter()
         include_once __DIR__.'/../php/AbeilleLog.php'; // logMessage(), logDebug()
 
         include_file('core', 'authentification', 'php');
@@ -134,6 +134,23 @@
             ajax::success(json_encode(array('status' => $status, 'error' => $error)));
         }
 
+        // Copy AbeilleDbgTmp.ajax.php from core/ajax to tmp
+        if (init('action') == 'cpAbeilleDbgTmp') {
+            $status = 0;
+            $error = "";
+
+            $cmd = "sudo cp -p AbeilleDbgTmp.ajax.php ../../tmp >>".log::getPathToLog('AbeilleConfig.log').' 2>&1';
+            logDebug("  cmd=$cmd");
+            exec($cmd, $output, $exit_code);
+            if ($exit_code != 0) {
+                $status = -1;
+                $error = "ERROR: cp AbeilleDbgTmp.ajax.php ../../tmp";
+                logDebug("  $error");
+            }
+
+            ajax::success(json_encode(array('status' => $status, 'error' => $error)));
+        }
+
         /* Developer feature: Change timeout for equipment(s) listed by id in 'eqList'.
            Returns: status=0/-1, error=<error message(s)> */
         if (init('action') == 'setEqTimeout') {
@@ -161,7 +178,7 @@
            Instead 'success' callback is used. This means that
            - take care of error code returned
            - convert to JSON since dataType is set to 'json' */
-        $error = "La méthode '".init('action')."' n'existe pas dans 'AbeilleDbg.ajax.php'";
+        $error = "AbeilleDbg.ajax.php: No method for action '".init('action')."'";
         throw new Exception($error, -1);
     } catch (Exception $e) {
         /* Catch exeption */

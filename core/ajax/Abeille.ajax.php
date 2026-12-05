@@ -312,48 +312,6 @@
             ajax::success();
         }
 
-        /* Devloper mode: Switch/update GIT branch */
-        if (init('action') == 'switchBranch') {
-            $branch = init('branch');
-            // $updateOnly = init('updateOnly'); // TODO: No longer required
-
-            logSetConf('AbeilleConfig.log', true);
-
-            $status = 0;
-            $prefix = logGetPrefix(""); // Get log prefix
-
-            /* Creating temp dir */
-            $tmpDir = jeedom::getTmpFolder("Abeille");
-            $doneFile = $tmpDir.'/switchBranch.done';
-            if (file_exists($tmpDir) == false)
-                mkdir($tmpDir);
-            else if (file_exists($doneFile))
-                unlink($doneFile); // Removing 'switchBranch.done' file
-
-            /* Creating a copy of 'switchBranch.sh' in 'tmp' */
-            $cmd = 'cd '.__DIR__.'/../scripts/; sudo cp -p switchBranch.sh ../../tmp/switchBranch.sh >>'.log::getPathToLog('AbeilleConfig.log').' 2>&1';
-            exec($cmd);
-
-            gitFetchAll(false);
-
-            $dStatus = pauseDaemons(true); // Stop daemons if running
-
-            $cmdToExec = "switchBranch.sh ".$branch.' "'.$prefix.'"';
-            // $cmd = 'nohup /bin/bash '.__DIR__.'/../../tmp/'.$cmdToExec." >>".log::getPathToLog('AbeilleConfig.log').' 2>&1 &';
-            $cmd = '/bin/bash '.__DIR__.'/../../tmp/'.$cmdToExec." >>".log::getPathToLog('AbeilleConfig.log').' 2>&1';
-            exec($cmd);
-
-            // TODO: There is something to be revisited there
-            // switch done in backbround but daemons are restarted BEFORE switch ended.
-            // TODO: Wait for switch end ?
-
-            pauseDaemons(false, $dStatus); // Restart daemons if were running
-
-            /* Note: Returning immediately but switch not completed yet. Anyway server side code
-            might be completely different after switch */
-            ajax::success(json_encode(array('status' => $status)));
-        }
-
         // /* Developer feature: Remove equipment(s) listed by id in 'eqList', from Jeedom DB.
         // Zigate is untouched.
         // Returns: status=0/-1, errors=<error message(s)> */
@@ -1017,7 +975,7 @@
             Instead 'success' callback is used. This means that
             - take care of error code returned
             - convert to JSON since dataType is set to 'json' */
-        $error = "La méthode '".init('action')."' n'existe pas dans 'Abeille.ajax.php'";
+        $error = "Abeille.ajax.php: Unknown action '".init('action')."'";
         throw new Exception($error, -1);
     } catch (Exception $e) {
         /* Catch exeption */
