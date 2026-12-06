@@ -14,6 +14,7 @@
 - Amélioration: Pour mode dev: switchBranch.
 - Nouveauté: Support prise Nous A7Z Smart Plug (2806).
 - Amélioration: Silvercrest TS505A. Modèle revu (2805).
+- Nouveauté: Support Sonoff Smart Plug, S60ZBTPF (2804).
 
 ## 261116-BETA-1
 
