@@ -11,6 +11,7 @@
 - Amélioration: Sonoff SNZB-02DR2: Min & max (2797).
 - Amélioration: Changement de canal Zigbee via la page de config et plus via onglet avancé Zigate.
 - Amélioration: Interne DB config: Valeur par défaut pour 'gtwEnabledX' & 'gtwChanX'.
+- Amélioration: Pour mode dev: switchBranch.
 
 ## 261116-BETA-1
 
