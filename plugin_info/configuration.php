@@ -1728,6 +1728,8 @@
                     bootbox.alert("ERREUR 'cpAbeilleDbgTmp' !<br>Votre installation semble corrompue.");
                 },
                 success: function (json_res) {
+                    // Simulate click on 'AbeilleConfig.log' button
+                    document.querySelector('.bt_plugin_conf_view_log[data-log="AbeilleConfig.log"]')?.click();
                     $.ajax({
                         type: 'POST',
                         url: 'plugins/Abeille/tmp/AbeilleDbgTmp.ajax.php',
