@@ -199,14 +199,16 @@ if [ ${ERROR} -eq 0 ]; then
     fi
 fi
 
-echo "${PREFIX}Restarting cron & apache2"
-sudo systemctl restart cron apache2
-if [ $? -ne 0 ]; then
-    echo "${PREFIX}= ERROR: sudo systemctl restart cron apache2"
-    exit 9
-else
-    echo "${PREFIX}= OK"
-fi
+# Why do we have to do that ?
+# Restarting apache2 seems to kill pending ajax 'switchBranch' request.
+# echo "${PREFIX}Restarting cron & apache2"
+# sudo systemctl restart cron apache2
+# if [ $? -ne 0 ]; then
+#     echo "${PREFIX}= ERROR: sudo systemctl restart cron apache2"
+#     exit 9
+# else
+#     echo "${PREFIX}= OK"
+# fi
 
 # TODO: Unused so far but to move to /tmp/jeedom/Abeille
 # touch tmp/switchBranch.done

@@ -34,9 +34,11 @@
     }
 
     try {
+        // Reminder: this file is executed from 'Abeille/tmp'
         require_once __DIR__.'/../../../core/php/core.inc.php';
         require_once __DIR__.'/../core/class/AbeilleTools.class.php'; // deamonlogFilter(), pauseDaemons()
         require_once __DIR__.'/../core/php/AbeilleLog.php'; // logMessage(), logDebug()
+        include_once __DIR__.'/../core/php/AbeilleGit.php'; // gitFetchAll()
 
         include_file('core', 'authentification', 'php');
         if (!isConnect('admin')) {
@@ -61,12 +63,12 @@
             $prefix = logGetPrefix(""); // Get log prefix
 
             /* Creating temp dir */
-            $tmpDir = jeedom::getTmpFolder("Abeille");
-            $doneFile = $tmpDir.'/switchBranch.done';
-            if (file_exists($tmpDir) == false)
-                mkdir($tmpDir);
-            else if (file_exists($doneFile))
-                unlink($doneFile); // Removing 'switchBranch.done' file
+            // $tmpDir = jeedom::getTmpFolder("Abeille");
+            // $doneFile = $tmpDir.'/switchBranch.done';
+            // if (file_exists($tmpDir) == false)
+            //     mkdir($tmpDir);
+            // else if (file_exists($doneFile))
+            //     unlink($doneFile); // Removing 'switchBranch.done' file
 
             /* Creating a copy of 'switchBranch.sh' in 'tmp' */
             // $cmd = 'cd '.__DIR__.'/../scripts/; sudo cp -p switchBranch.sh ../../tmp/switchBranch.sh >>'.log::getPathToLog('AbeilleConfig.log').' 2>&1';
@@ -83,7 +85,7 @@
 
             if ($status == 0) {
                 logDebug("LA0");
-                // gitFetchAll(false);
+                gitFetchAll(false);
                 logDebug("LA0.1");
 
                 $dStatus = AbeilleTools::pauseDaemons(true); // Stop daemons if running
@@ -100,7 +102,6 @@
                 if ($exit_code != 0) {
                     $status = -1;
                     $error = "ERROR: exec switchBranch.sh";
-                logDebug("LA2");
                     logDebug("  $error");
                 }
 

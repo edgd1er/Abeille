@@ -112,7 +112,6 @@
         include_once __DIR__.'/../class/AbeilleTools.class.php'; // deamonlogFilter()/getRunningDaemons2()
         require_once __DIR__.'/../php/AbeilleInstall.php'; // checkIntegrity()
         include_once __DIR__.'/../php/AbeilleLog.php'; // logDebug()
-        include_once __DIR__.'/../php/AbeilleGit.php'; // gitFetchAll()
 
         include_file('core', 'authentification', 'php');
         if (!isConnect('admin')) {
