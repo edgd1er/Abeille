@@ -43,19 +43,21 @@
                 "execAtCreation": "yes",
                 "comment": "Reporting every 5 to 10mins"
             },
-            "Temperature-Max": {
-                "use": "inf_generic-NumericBadge",
-                "params": "ep=01&clustId=FC11&attrId=2008",
-                "logicalId": "FC11-01-2008",
-                "calculValueOffset": "#value#/100",
-                "isVisible": 1
-            },
             "Temperature-Min": {
                 "use": "inf_generic-NumericBadge",
                 "params": "ep=01&clustId=FC11&attrId=2009",
                 "logicalId": "FC11-01-2009",
                 "calculValueOffset": "#value#/100",
+                "historizeRound": 1,
                 "nextLine": "after",
+                "isVisible": 1
+            },
+            "Temperature-Max": {
+                "use": "inf_generic-NumericBadge",
+                "params": "ep=01&clustId=FC11&attrId=2008",
+                "logicalId": "FC11-01-2008",
+                "calculValueOffset": "#value#/100",
+                "historizeRound": 1,
                 "isVisible": 1
             },
             "Bind 01-0402-ToZigate": {
@@ -68,19 +70,21 @@
                 "params": "ep=01",
                 "isVisible": "1"
             },
-            "Humidity-Max": {
-                "use": "inf_generic-NumericBadge",
-                "params": "ep=01&clustId=FC11&attrId=200B",
-                "logicalId": "FC11-01-200B",
-                "calculValueOffset": "#value#/100",
-                "isVisible": 1
-            },
             "Humidity-Min": {
                 "use": "inf_generic-NumericBadge",
                 "params": "ep=01&clustId=FC11&attrId=200C",
                 "logicalId": "FC11-01-200C",
                 "calculValueOffset": "#value#/100",
+                "historizeRound": 1,
                 "nextLine": "after",
+                "isVisible": 1
+            },
+            "Humidity-Max": {
+                "use": "inf_generic-NumericBadge",
+                "params": "ep=01&clustId=FC11&attrId=200B",
+                "logicalId": "FC11-01-200B",
+                "calculValueOffset": "#value#/100",
+                "historizeRound": 1,
                 "isVisible": 1
             },
             "Get Humidity": {

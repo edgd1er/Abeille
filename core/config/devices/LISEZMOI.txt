@@ -156,6 +156,8 @@ Exemple
         Permet d'appliquer une formule sur la valeur avant action.
         Ex: "valueOffset": "#value#*10"
         Ex: "valueOffset": "#value#*#logicid0102-01-F003#/100"
+    historizeRound: Optionnel
+        Nombre de digits apres la virgule pour commande 'info' type 'numeric'.
     returnStateTime: X (en minutes)
         Permet d'indiquer à Jeedom de changer automatique la valeur au bout de X minutes à celle donnée par 'returnStateValue'
         Géré par Jeedom => 'Durée avant retour d'état'
