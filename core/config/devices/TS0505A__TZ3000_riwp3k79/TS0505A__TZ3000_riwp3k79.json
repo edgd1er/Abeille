@@ -1,21 +1,28 @@
 {
     "TS0505A__TZ3000_riwp3k79": {
         "manufacturer": "Silvercrest",
+        "model": "HG06104A",
+        "type": "Livarno Home RGB+CCT LED light strip 2m",
+        "alternateIds": {
+            "TS0505A__TZ3000_odygigth": { "model": "HG06106B", "type": "Livarno Lux E14 candle RGB"},
+            "TS0505A__TZ3000_kdpxju99": { "model": "HG06106A", "type": "Livarno Lux GU10 spot RGB"},
+            "TS0505A__TZ3000_9cpuaca6": { "model": "14148906L", "type": "Livarno Lux mood light RGB+CCT" },
+            "TS0505A__TZ3000_gek6snaj": { "model": "14149505L/14149506L_1", "type": "Livarno Lux light bar RGB+CCT (black/white)" },
+            "TS0505A__TZ3000_evag0pvn": { "manufacturer": "Mycket", "model": "MS-SP-LE27WRGB", "type": "E27 RGBW bulb" }
+        },
         "comment": "https://github.com/KiwiHC16/Abeille/issues/1737#",
+        "comment2": "https://github.com/KiwiHC16/Abeille/issues/2805#",
         "timeout": "60",
         "configuration": {
             "mainEP": "01",
-            "poll": "1",
             "icon": "FlexRGBW"
         },
         "category": {
             "light": "1"
         },
-        "type": "Silvercrest Ruban a LED",
         "commands": {
             "Identify": {
-                "use": "act_zbCmdC-Identify",
-                "isVisible": 1
+                "use": "act_zbCmdC-Identify"
             },
             "On": {
                 "use": "act_zbCmdC-0006-On",
@@ -28,20 +35,42 @@
             "Toggle": {
                 "use": "act_zbCmdC-0006-Toggle"
             },
-            "Etat": {
-                "use": "inf_zbAttr-0006-OnOff",
-                "isVisible": 1,
-                "nextLine": "after"
-            },
             "Get-Status": {
                 "use": "act_zbReadAttribute",
                 "params": "clustId=0006&attrId=0000"
             },
+            "Status": {
+                "use": "inf_zbAttr-0006-OnOff",
+                "isVisible": 1,
+                "nextLine": "after"
+            },
             "Bind-0006-ToZigate": {
                 "use": "act_zbBindToZigate",
                 "params": "clustId=0006",
+                "execAtCreation": "Yes"
+            },
+            "SetReporting-OnOff": {
+                "use": "act_zbConfigureReporting2",
+                "params": "clustId=0006&attrType=10&attrId=0000",
+                "execAtCreation": "yes"
+            },
+            "Set Brightness": {
+                "use": "act_setLevel-Percent-Light",
+                "isVisible": 1
+            },
+            "Get-Brightness": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0008&attrId=0000"
+            },
+            "Brightness": {
+                "use": "inf_zbAttr-0008-CurrentLevel",
+                "isVisible": 1
+            },
+            "SetReporting-0008-0000": {
+                "use": "act_zbConfigureReporting2",
+                "params": "clustId=0008&attrId=0000&attrType=20",
                 "execAtCreation": "Yes",
-                "execAtCreationDelay": 9
+                "execAtCreationDelay": 11
             },
             "Bind-0008-ToZigate": {
                 "use": "act_zbBindToZigate",
@@ -49,25 +78,12 @@
                 "execAtCreation": "Yes",
                 "execAtCreationDelay": 9
             },
-            "SetReporting-OnOff": {
-                "use": "act_zbConfigureReporting2",
-                "params": "clustId=0006&attrType=10&attrId=0000",
-                "execAtCreation": "yes"
-            },
-            "CurrentLevel-0008": {
-                "use": "inf_zbAttr-0008-CurrentLevel",
-                "isVisible": 1
-            },
             "CurrentX": {
                 "use": "inf_zbAttr-0300-CurrentX",
                 "isVisible": 1
             },
             "CurrentY": {
                 "use": "inf_zbAttr-0300-CurrentY",
-                "isVisible": 1
-            },
-            "Set Level": {
-                "use": "act_setLevel-Percent-Light",
                 "isVisible": 1
             },
             "Color": {
@@ -107,21 +123,11 @@
                 "use": "act_zbReadAttribute",
                 "params": "clustId=0300&attrId=0004"
             },
-            "Get-CurrentLevel": {
-                "use": "act_zbReadAttribute",
-                "params": "clustId=0008&attrId=0000"
-            },
-            "SetReporting-0008-0000": {
-                "use": "act_zbConfigureReporting2",
-                "params": "clustId=0008&attrId=0000&attrType=20",
-                "execAtCreation": "Yes",
-                "execAtCreationDelay": 11
-            },
-            "ColourRGB": {
-                "use": "ColourRGB"
-            },
-            "RGB": {
+            "Set RGB": {
                 "use": "setColourRGB"
+            },
+            "Color RGB": {
+                "use": "ColourRGB"
             },
             "Set 1700K": {
                 "use": "act_zbCmdC-0300-MoveToColorTemp",
