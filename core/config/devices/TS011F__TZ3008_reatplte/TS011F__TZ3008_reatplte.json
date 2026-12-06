@@ -63,13 +63,11 @@
             },
             "Read Metering Multiplier": {
                 "use": "act_zbReadAttribute",
-                "params": "clustId=0702&attrId=0301",
-                "isVisible": "1"
+                "params": "clustId=0702&attrId=0301"
             },
             "Read Metering Divisor": {
                 "use": "act_zbReadAttribute",
-                "params": "clustId=0702&attrId=0302",
-                "isVisible": "1"
+                "params": "clustId=0702&attrId=0302"
             },
             "Bind-0702-ToZigate": {
                 "use": "act_zbBindToZigate",
@@ -109,13 +107,26 @@
             },
             "Read Current Multiplier": {
                 "use": "act_zbReadAttribute",
-                "params": "clustId=0B04&attrId=0602",
-                "isVisible": "1"
+                "params": "clustId=0B04&attrId=0602"
             },
             "Read Current Divisor": {
                 "use": "act_zbReadAttribute",
-                "params": "clustId=0B04&attrId=0603",
-                "isVisible": "1"
+                "params": "clustId=0B04&attrId=0603"
+            },
+            "Bind 0B04-ToZigate": {
+                "use": "act_zbBindToZigate",
+                "params": "clustId=0B04",
+                "execAtCreation": "yes"
+            },
+            "SetReporting 0B04-RMSCurrent": {
+                "use": "act_zbConfigureReporting2",
+                "params": "clustId=0B04&attrType=21&attrId=0508",
+                "execAtCreation": "yes"
+            },
+            "SetReporting 0B04-ActivePower": {
+                "use": "act_zbConfigureReporting2",
+                "params": "clustId=0B04&attrType=29&attrId=050B",
+                "execAtCreation": "yes"
             }
         }
     }
