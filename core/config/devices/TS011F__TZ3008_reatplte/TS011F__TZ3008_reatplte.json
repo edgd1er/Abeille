@@ -1,0 +1,122 @@
+{
+    "TS011F__TZ3008_reatplte": {
+        "manufacturer": "Nous",
+        "model": "A7Z",
+        "alternateIds": {
+            "TS011F__TZ3210_rwmitwj4": {},
+            "TS011F__TZ3008_1a8m8wd6": {}
+        },
+        "type": "Nous A7Z Smart Plug",
+        "comment": "NOUS A7Z TS011F with energy meter",
+        "timeout": "60",
+        "category": {
+            "automatism": "1"
+        },
+        "configuration": {
+            "mainEP": "01",
+            "icon": "Tuya-SmartSocket-2"
+        },
+        "commands": {
+            "Identify": {
+                "use": "act_zbCmdC-Identify"
+            },
+            "On": {
+                "use": "act_zbCmdC-0006-On",
+                "isVisible": "1"
+            },
+            "Off": {
+                "use": "act_zbCmdC-0006-Off",
+                "nextLine": "after",
+                "isVisible": "1"
+            },
+            "Toggle": {
+                "use": "act_zbCmdC-0006-Toggle"
+            },
+            "Get Status": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0006&attrId=0000"
+            },
+            "Status": {
+                "use": "inf_zbAttr-0006-OnOff",
+                "isVisible": "1"
+            },
+            "Bind-0006-ToZigate": {
+                "use": "act_zbBindToZigate",
+                "params": "clustId=0006",
+                "execAtCreation": "yes"
+            },
+            "SetReporting-0006": {
+                "use": "act_zbConfigureReporting2",
+                "params": "clustId=0006&attrType=10&attrId=0000",
+                "execAtCreation": "yes"
+            },
+            "Get Total energy": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0702&attrId=0000",
+                "isVisible": "1"
+            },
+            "Total energy": {
+                "use": "inf_zbAttr-0702-CurrentSummationDelivered",
+                "params": "div=1",
+                "unit": "kWh",
+                "isVisible": "1"
+            },
+            "Read Metering Multiplier": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0702&attrId=0301",
+                "isVisible": "1"
+            },
+            "Read Metering Divisor": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0702&attrId=0302",
+                "isVisible": "1"
+            },
+            "Bind-0702-ToZigate": {
+                "use": "act_zbBindToZigate",
+                "params": "clustId=0702",
+                "execAtCreation": "yes"
+            },
+            "SetReporting-0702-TotalEnergy": {
+                "use": "act_zbConfigureReporting2",
+                "params": "clustId=0702&attrId=0000&attrType=25",
+                "execAtCreation": "yes"
+            },
+            "Get RMS Voltage": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0B04&attrId=0505"
+            },
+            "RMS Voltage": {
+                "use": "inf_zbAttr-0B04-RMSVoltage",
+                "params": "mult=1&div=10",
+                "isVisible": "1"
+            },
+            "Get RMS Current": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0B04&attrId=0508"
+            },
+            "RMS Current": {
+                "use": "inf_zbAttr-0B04-RMSCurrent",
+                "isVisible": "1"
+            },
+            "Get Active Power": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0B04&attrId=050B"
+            },
+            "Active Power": {
+                "use": "inf_zbAttr-0B04-ActivePower",
+                "params": "mult=1&div=10",
+                "isVisible": "1"
+            },
+            "Read Current Multiplier": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0B04&attrId=0602",
+                "isVisible": "1"
+            },
+            "Read Current Divisor": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0B04&attrId=0603",
+                "isVisible": "1"
+            }
+        }
+    }
+}

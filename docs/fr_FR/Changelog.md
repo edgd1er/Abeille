@@ -12,6 +12,7 @@
 - Amélioration: Changement de canal Zigbee via la page de config et plus via onglet avancé Zigate.
 - Amélioration: Interne DB config: Valeur par défaut pour 'gtwEnabledX' & 'gtwChanX'.
 - Amélioration: Pour mode dev: switchBranch.
+- Nouveauté: Support prise Nous A7Z Smart Plug (2806).
 
 ## 261116-BETA-1
 
