@@ -51,6 +51,22 @@
                 "params": "ep=01&clustId=0006&attrId=0000&attrType=10",
                 "execAtCreation": "yes"
             },
+            "Get RMS Voltage": {
+                "use": "act_zbReadAttribute",
+                "params": "clustId=0B04&attrId=0505"
+            },
+            "RMS Current": {
+                "use": "inf_generic-NumericBadge",
+                "params": "ep=01&clustId=FC11&attrId=7004",
+                "logicalId": "FC11-01-7004",
+                "isVisible": 1
+            },
+            "Active Power": {
+                "use": "inf_generic-NumericBadge",
+                "params": "ep=01&clustId=FC11&attrId=7006",
+                "logicalId": "FC11-01-7006",
+                "isVisible": 1
+            },
             "Get Total power": {
                 "use": "act_zbReadAttribute",
                 "params": "clustId=0702&attrId=0000"
@@ -61,51 +77,14 @@
                 "unit": "KWh",
                 "isVisible": "1"
             },
-            "Get RMS Voltage": {
-                "use": "act_zbReadAttribute",
-                "params": "clustId=0B04&attrId=0505"
-            },
-            "RMS Voltage": {
-                "use": "inf_zbAttr-0B04-RMSVoltage",
-                "params": "mult=1&div=1",
-                "isVisible": "0"
-            },
-            "SetReporting 0B04-RMSVoltage": {
-                "use": "act_zbConfigureReporting2",
-                "params": "clustId=0B04&attrId=0505&attrType=21&changeVal=10",
-                "execAtCreation": "yes"
-            },
-            "Get RMS Current": {
-                "use": "act_zbReadAttribute",
-                "params": "clustId=0B04&attrId=0508"
-            },
-            "RMS Current": {
-                "use": "inf_zbAttr-0B04-RMSCurrent",
-                "params": "mult=1&div=1",
-                "isVisible": "1"
-            },
-            "SetReporting 0B04-RMSCurrent": {
-                "use": "act_zbConfigureReporting2",
-                "params": "clustId=0B04&attrId=0508&attrType=21&changeVal=50",
-                "execAtCreation": "yes"
-            },
-            "Get Active Power": {
-                "use": "act_zbReadAttribute",
-                "params": "clustId=0B04&attrId=050B"
-            },
-            "Active Power": {
-                "use": "inf_zbAttr-0B04-ActivePower",
-                "params": "mult=1&div=1",
-                "isVisible": "1"
-            },
-            "SetReporting 0B04-ActivePower": {
-                "use": "act_zbConfigureReporting2",
-                "params": "clustId=0B04&attrId=050B&attrType=29&changeVal=10",
-                "execAtCreation": "yes"
-            },
-            "Bind 0B04-ToZigate": {
+            "Bind 0702-ToZigate": {
                 "use": "act_zbBindToZigate",
-                "params": "clustId=0B04",
+                "params": "clustId=0702",
+                "execAtCreation": "yes"
+            },
+            "SetReporting 0702-TotalPower": {
+                "use": "act_zbConfigureReporting2",
+                "params": "clustId=0702&attrId=0000&attrType=25",
                 "execAtCreation": "yes"
             }
         }
